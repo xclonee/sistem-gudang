@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Supplier extends Model
 {
-    protected $filiable=['nama','telepon','email','alamat'];
+    protected $fillable=['nama','telepon','email','alamat'];
 
     public function barangMasuks()
     {

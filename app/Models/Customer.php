@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Customer extends Model
 {
-    protected $filiable=['nama','telepon','email','alamat'];
+    protected $fillable = ['nama', 'telepon', 'email', 'alamat'];
 
     public function barangKeluars()
     {
-        return $this->hasMany(BarangKeluar::Class);
+        return $this->hasMany(BarangKeluar::class);
     }
 }

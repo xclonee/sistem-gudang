@@ -6,15 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class BarangMasuk extends Model
 {
-    protected $filiable=['supplier_id','barang_id','jumlah','harga_beli','tanggal_masuk','keterangan'];
+    protected $fillable = ['supplier_id','barang_id','jumlah','harga_beli','tanggal_masuk','keterangan'];
 
     public function supplier()
     {
-        return $this->belongsTo (Supplier::Class);
+        return $this->belongsTo(Supplier::class);
     }
 
-        public function barang()
-        {
-            return $this->belongsaTo (Barang:: Class);
-        }
+    public function barang()
+    {
+        return $this->belongsTo(Barang::class);
+    }
 }

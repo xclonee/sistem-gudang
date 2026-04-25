@@ -13,7 +13,7 @@ class SupplierController extends Controller
     public function index()
     {
         $suppliers= Supplier::latest()->paginate(10);
-        return view('suppliers.index','compact'('suppliers'));
+        return view('supplier.index', compact('suppliers'));
     }
 
     /**
@@ -21,7 +21,7 @@ class SupplierController extends Controller
      */
     public function create()
     {
-        return view('suppliers.create');
+        return view('supplier.create');
     }
 
     /**
@@ -37,7 +37,7 @@ class SupplierController extends Controller
         ]);
 
         Supplier::create($request->all());
-        return redirect ->route ('suppliers.index')->with('success','Supplier berhasil ditambahkan!');
+        return redirect()->route('suppliers.index')->with('success','Supplier berhasil ditambahkan!');
     }
 
     /**
@@ -53,7 +53,7 @@ class SupplierController extends Controller
      */
     public function edit(Supplier $supplier)
     {
-        return view ('suppliers.edit',compact('supplier'));
+        return view('supplier.edit', compact('supplier'));
     }
 
     /**
@@ -69,7 +69,7 @@ class SupplierController extends Controller
         ]);
 
         $supplier-> update($request->all());
-        return redirect()->route ('suppliers.index')->with ('succes','Supplier berhasil diperbarui!');
+        return redirect()->route('suppliers.index')->with('success','Supplier berhasil diperbarui!');
     }
 
     /**

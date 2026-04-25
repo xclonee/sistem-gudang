@@ -12,15 +12,16 @@ class CustomerController extends Controller
      */
     public function index()
     {
-        $customers=Customer::latest()->paginate(10);
-        return view(customers.indx,compact('customers'));    }
+        $customers = Customer::latest()->paginate(10);
+        return view('customer.index', compact('customers'));
+    }
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        return view('customers.create');
+        return view('customer.create');
     }
 
     /**
@@ -31,12 +32,12 @@ class CustomerController extends Controller
         $request->validate([
             'nama'=>'required|string|max:255',
             'telepon'=>'nullable|string|max:20',
-            'email'=>'nullable|email|max:255',
+            'email'=>'nullable|email|unique:customers,email|max:255',
             'alamat'=>'nullable|string',
         ]);
 
         Customer::create($request->all());
-        return redirect ->route('customers.index')->with('success','Customer berhasil ditambahkan!');
+        return redirect()->route('customers.index')->with('success','Customer berhasil ditambahkan!');
     }
 
     /**

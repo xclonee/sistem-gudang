@@ -12,7 +12,7 @@ class BarangController extends Controller
     public function index()
     {
         $barangs=Barang::latest()->paginate(10);
-        return view ('barangs.index',compact('barangs'));
+        return view ('barang.index',compact('barangs'));
     }
 
     /**
@@ -20,7 +20,7 @@ class BarangController extends Controller
      */
     public function create()
     {
-        return view('barangs.create');
+        return view('barang.create');
     }
 
     /**
@@ -64,7 +64,7 @@ class BarangController extends Controller
     public function update(Request $request, Barang $barang)
     {
         $request->validate([
-            'kode_barang'=>'required|unique|max:50',
+            'kode_barang'=>'required|unique:barangs,kode_barang,'.$barang->id.'|max:50',
             'nama_barang'=>'required|string|max:255',
             'kategori'=>'nullable|string|max:100',
             'satuan'=>'nullable|string|max:50',
