@@ -36,9 +36,16 @@ class BarangController extends Controller
             'stok'=>'required|integer|min:0',
             'harga_beli'=>'required|numeric|min:0',
             'harga_jual'=>'required|numeric|min:0',
+            'gambar'=>'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        Barang::create($request->all());
+        $data = $request->except('gambar');
+        if ($request->hasFile('gambar')){
+            $data['gambar']= $request->file('gambar')->store('barangs','public');
+        }
+        
+
+        Barang::create($data);
         return redirect()->route('barangs.index')->with('success','Barang berhasil ditambahkan!');
     }
 
@@ -71,6 +78,7 @@ class BarangController extends Controller
             'stok'=>'required|integer|min:0',
             'harga_beli'=>'required|numeric|min:0',
             'harga_jual'=>'required|numeric|min:0',
+            'gambar'=>'nullable|image|mimes:jpeg,png,jpg,gif/max:2048',
         ]);
 
         $barang->update($request->all());

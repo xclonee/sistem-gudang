@@ -167,6 +167,9 @@
                         <div class="card-header">
                             <h3 class="card-title">Daftar Barang Keluar</h3>
                             <div class="card-tools">
+                                <a href="{{ route('barang-keluars.export') }}" class="btn btn-success btn-sm" title="Export to Excel">
+                                    <i class="fas fa-file-excel"></i> Export Excel
+                                </a>
                                 <a href="{{ url('/barang-keluars/create') }}" class="btn btn-primary btn-sm">
                                     <i class="fas fa-plus"></i> Tambah Barang Keluar
                                 </a>

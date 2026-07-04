@@ -24,6 +24,7 @@
                 <li class="nav-item d-none d-sm-inline-block">
                     <a href="{{ url('/dashboard') }}" class="nav-link">Home</a>
                 </li>
+                <img
             </ul>
 
             <!-- Right navbar links -->
@@ -237,6 +238,25 @@
                                             @enderror
                                         </div>
                                     </div>
+                                    
+                                    <!-- Gambar Barang -->
+                                    <div class="form-group mb-3">
+                                        <label for="gambar">Gambar Barang</label>
+                                        <input type="file" 
+                                        class="form-control @error('gambar') is-invalid @enderror" 
+                                        id="gambar" 
+                                        name="gambar" accept=".jpg,.jpeg,.png">
+                                        <small class="text-muted">Format yang diizinkan: JPG, JPEG, PNG. Maksimal 2MB.</small>
+                                        @error('gambar')
+                                            <span class="text-danger small">{{ $message }}</span>
+                                        @enderror
+                                        {{-- Preview --}}
+                                        <div id="previewContainer" class="mt-2" style="display:none;">
+                                            <img id="previewImg" src="#" alt="Preview" 
+                                            class="img-thumbnail" 
+                                            style="max-width:200px; max-height:200px; object-fit:cover;">
+                                        </div>
+                                    </div>
                                     <!-- /.card-body -->
 
                                     <div class="card-footer">
@@ -295,5 +315,20 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    <script>
+        // Preview Gambar
+        $('#gambar').change(function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    $('#previewImg').attr('src', event.target.result);
+                    $('#previewContainer').show();
+                }
+                reader.readAsDataURL(file);
+            } else {
+                $('#previewContainer').hide();
+            }
+        });
 </body>
 </html>

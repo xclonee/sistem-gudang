@@ -143,4 +143,44 @@ class BarangKeluarController extends Controller
 
         return redirect('/barang-keluars')->with('success', 'Barang keluar berhasil dihapus!');
     }
+
+    /**
+     * Export barang keluar to Excel
+     */
+    public function export()
+    {
+        $barangKeluars = BarangKeluar::with(['barang', 'customer'])->get();
+
+        // Create CSV content
+        $output = fopen('php://output', 'w');
+        header('Content-Type: application/vnd.ms-excel; charset=utf-8');
+        header('Content-Disposition: attachment; filename="Laporan_Barang_Keluar_' . date('Y-m-d_H-i-s') . '.xlsx"');
+        
+        // Add BOM for UTF-8 Excel
+        fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
+        
+        // Header
+        fputcsv($output, ['No', 'Customer', 'Barang', 'Kode Barang', 'Jumlah', 'Satuan', 'Harga Jual', 'Total Harga', 'Tanggal Keluar', 'Keterangan']);
+        
+        // Data
+        $no = 1;
+        foreach ($barangKeluars as $item) {
+            $totalHarga = $item->harga_jual * $item->jumlah;
+            fputcsv($output, [
+                $no++,
+                $item->customer->nama ?? '-',
+                $item->barang->nama_barang ?? '-',
+                $item->barang->kode_barang ?? '-',
+                $item->jumlah,
+                $item->barang->satuan ?? 'pcs',
+                number_format($item->harga_jual, 0, ',', '.'),
+                number_format($totalHarga, 0, ',', '.'),
+                date('d-m-Y', strtotime($item->tanggal_keluar)),
+                $item->keterangan ?? '-'
+            ]);
+        }
+        
+        fclose($output);
+        exit;
+    }
 }
